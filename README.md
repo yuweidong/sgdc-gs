@@ -2,15 +2,15 @@
 
 
 
-# 1. 克隆仓库（submodules 已经在里面了）
+## 1. 克隆仓库
 git clone https://github.com/yuweidong/sgdc-gs.git
 cd sgdc-gs
 
-# 2. 安装依赖
+## 2. 安装依赖
 pip install torch torchvision --index-url https://download.pytorch.org/whl/cu118
 pip install -r requirements.txt
 
-# 3. 编译 submodules（关键！）
+## 3. 编译 submodules
 cd submodules/diff-gaussian-rasterization
 pip install -e .
 cd ../simple-knn
