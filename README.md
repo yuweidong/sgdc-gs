@@ -1,3 +1,8 @@
+# Semantic-Guided Density Control for Compact and Efficient 3D Gaussian Scene Representation
+
+
+
+
 bash script/train_lerf.sh lerf/ramen 1
 
 cd ~/Projects/SGDC
