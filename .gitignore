@@ -35,3 +35,9 @@ Thumbs.db
 # Logs
 *.log
 wandb/
+
+# Tracking-Anything-with-DEVA outputs
+Tracking-Anything-with-DEVA/example/output*/
+Tracking-Anything-with-DEVA/saves/
+*.pth
+*.pt
