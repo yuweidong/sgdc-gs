@@ -1,7 +1,8 @@
-# Gaussian Grouping
+# Gaussian Grouping [ECCV'24]
 
 > [**Gaussian Grouping: Segment and Edit Anything in 3D Scenes**](https://arxiv.org/abs/2312.00732)           
-> arXiv 2023  
+> [[Project Page]](https://ymq2017.github.io/gaussian-grouping)           
+> ECCV 2024  
 > ETH Zurich
 
 We propose Gaussian Grouping, which extends Gaussian Splatting to jointly **reconstruct** and **segment** anything in open-world 3D scenes via **lifting 2D SAM**. It also efficiently supports versatile 3D scene **editing** tasks. Refer to our [paper](https://arxiv.org/abs/2312.00732) for more details.
@@ -46,7 +47,9 @@ https://github.com/lkeab/gaussian-grouping/assets/17427852/2f00eab5-590b-4295-bb
 ## 3D Open-world Segmentation
 Our Gaussian Grouping approach jointly reconstructs and segments anything in full open-world 3D scenes. The masks predicted by Gaussian Grouping contains much sharp and accurate boundary than LERF.
 
-https://github.com/lkeab/gaussian-grouping/assets/17427852/d972f552-cd89-4dc0-8953-2cde9a438192
+https://github.com/lkeab/gaussian-grouping/assets/60028943/38241b99-1497-4a7c-bd22-5b018b85548c
+
+
 
 ## 3D Multi-Object Editing
 Our Gaussian Grouping approach jointly reconstructs and segments anything in full open-world 3D scenes. Then we concurrently perform 3D object editing for several objects.
@@ -70,10 +73,10 @@ Citation
 ---------------
 If you find Gaussian Grouping useful in your research or refer to the provided baseline results, please star :star: this repository and consider citing :pencil::
 ```
-@article{gaussian_grouping,
-  title={Gaussian Grouping: Segment and Edit Anything in 3D Scenes},
-  author={Ye, Mingqiao and Danelljan, Martin and Yu, Fisher and Ke, Lei},
-  journal={arXiv preprint arXiv:2312.00732},
-  year={2023}
+@inproceedings{gaussian_grouping,
+    title={Gaussian Grouping: Segment and Edit Anything in 3D Scenes},
+    author={Ye, Mingqiao and Danelljan, Martin and Yu, Fisher and Ke, Lei},
+    booktitle={ECCV},
+    year={2024}
 }
 ```
