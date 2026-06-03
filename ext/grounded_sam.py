@@ -114,4 +114,3 @@ def select_obj_ioa(classification_maps, mask, ioa_thresh=0.7):
 
     return torch.tensor(classes_above_threshold).cuda()
 
-

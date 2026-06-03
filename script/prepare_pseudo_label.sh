@@ -34,7 +34,7 @@ python demo/demo_automatic.py \
   --img_path "$img_path" \
   --amp \
   --temporal_setting semionline \
-  --size 480 \
+  --size 0 \
   --output "./example/output_gaussian_dataset/${dataset_name}" \
   --suppress_small_objects  \
   --SAM_PRED_IOU_THRESHOLD 0.7 \
@@ -48,7 +48,7 @@ python demo/demo_automatic.py \
   --img_path "$img_path" \
   --amp \
   --temporal_setting semionline \
-  --size 480 \
+  --size 0 \
   --output "./example/output_gaussian_dataset/${dataset_name}" \
   --use_short_id  \
   --suppress_small_objects  \

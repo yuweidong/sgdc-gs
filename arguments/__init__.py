@@ -5,6 +5,12 @@
 # ------------------------------------------------------------------------
 # Modified from codes in Gaussian-Splatting 
 # GRAPHDECO research group, https://team.inria.fr/graphdeco
+#
+# ------------------------------------------------------------------------
+# Modified by Weidong Yu
+# Modifications: Semantic-guided density control module
+
+
 
 from argparse import ArgumentParser, Namespace
 import sys
@@ -72,6 +78,7 @@ class PipelineParams(ParamGroup):
 
 class OptimizationParams(ParamGroup):
     def __init__(self, parser):
+        # 原始 3DGS 参数
         self.iterations = 30_000
         self.position_lr_init = 0.00016
         self.position_lr_final = 0.0000016
@@ -89,12 +96,38 @@ class OptimizationParams(ParamGroup):
         self.densify_until_iter = 15_000
         self.densify_grad_threshold = 0.0002
 
-        self.reg3d_interval = 2
+        # 原始 3D 正则化参数
+        self.reg3d_interval = 5
         self.reg3d_k = 5
         self.reg3d_lambda_val = 2
-        self.reg3d_max_points = 300000
+        self.reg3d_max_points = 200000
         self.reg3d_sample_size = 1000
 
+        # ===== SGDC 参数 =====
+        self.semantic_density_control_start = 4000
+        self.semantic_density_interval = 500
+
+        self.fixed_split_threshold = 0.00013
+        self.split_quantile = 0.5
+        self.prune_quantile = 0.06
+        self.prune_abs_threshold = 0.00006
+        self.min_points_per_instance = 2
+
+        # 动态阈值退火参数
+        self.anneal_enable = 1          # int: 0/1
+        self.anneal_start_iter = 5000
+        self.anneal_end_iter = 15000
+        self.anneal_target_factor = 0.5
+
+        # 分类置信度过滤
+        self.filter_low_confidence = 1  # int: 0/1
+        self.confidence_threshold = 0.6
+
+        # 消融实验参数 (int: 0/1)
+        self.ablation_semantic = 1
+        self.ablation_instance_split = 1
+        self.ablation_gradient_prune = 1   # 新增：是否使用梯度剪枝（1=使用，0=不使用）
+        
         super().__init__(parser, "Optimization Parameters")
 
 def get_combined_args(parser : ArgumentParser):

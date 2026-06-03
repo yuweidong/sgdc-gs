@@ -1,0 +1,37 @@
+# Output directories
+output/
+results/
+checkpoints/
+*.pth
+*.pt
+*.ckpt
+
+# Data directories
+data/
+datasets/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.eggs/
+*.so
+
+# Build artifacts
+build/
+dist/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+wandb/

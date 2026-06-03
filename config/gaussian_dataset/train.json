@@ -1,5 +1,5 @@
 {
-    "densify_until_iter": 10000 ,
+    "densify_until_iter": 15000 ,
     "num_classes": 256,
     "reg3d_interval": 5,
     "reg3d_k": 5,

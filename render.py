@@ -5,6 +5,10 @@
 # ------------------------------------------------------------------------
 # Modified from codes in Gaussian-Splatting 
 # GRAPHDECO research group, https://team.inria.fr/graphdeco
+#
+# ------------------------------------------------------------------------
+# Modified by Weidong Yu
+# Modifications: Semantic-guided density control module
 
 import torch
 from scene import Scene
@@ -21,47 +25,31 @@ import numpy as np
 from PIL import Image
 import colorsys
 import cv2
+import re
 from sklearn.decomposition import PCA
 
 def feature_to_rgb(features):
-    # Input features shape: (16, H, W)
-    
-    # Reshape features for PCA
     H, W = features.shape[1], features.shape[2]
     features_reshaped = features.view(features.shape[0], -1).T
-
-    # Apply PCA and get the first 3 components
     pca = PCA(n_components=3)
     pca_result = pca.fit_transform(features_reshaped.cpu().numpy())
-
-    # Reshape back to (H, W, 3)
     pca_result = pca_result.reshape(H, W, 3)
-
-    # Normalize to [0, 255]
     pca_normalized = 255 * (pca_result - pca_result.min()) / (pca_result.max() - pca_result.min())
-
     rgb_array = pca_normalized.astype('uint8')
-
     return rgb_array
 
 def id2rgb(id, max_num_obj=256):
     if not 0 <= id <= max_num_obj:
         raise ValueError("ID should be in range(0, max_num_obj)")
-
-    # Convert the ID into a hue value
     golden_ratio = 1.6180339887
-    h = ((id * golden_ratio) % 1)           # Ensure value is between 0 and 1
-    s = 0.5 + (id % 2) * 0.5       # Alternate between 0.5 and 1.0
+    h = ((id * golden_ratio) % 1)
+    s = 0.5 + (id % 2) * 0.5
     l = 0.5
-
-    
-    # Use colorsys to convert HSL to RGB
     rgb = np.zeros((3, ), dtype=np.uint8)
-    if id==0:   #invalid region
+    if id==0:
         return rgb
     r, g, b = colorsys.hls_to_rgb(h, l, s)
     rgb[0], rgb[1], rgb[2] = int(r*255), int(g*255), int(b*255)
-
     return rgb
 
 def visualize_obj(objects):
@@ -79,11 +67,13 @@ def render_set(model_path, name, iteration, views, gaussians, pipeline, backgrou
     colormask_path = os.path.join(model_path, name, "ours_{}".format(iteration), "objects_feature16")
     gt_colormask_path = os.path.join(model_path, name, "ours_{}".format(iteration), "gt_objects_color")
     pred_obj_path = os.path.join(model_path, name, "ours_{}".format(iteration), "objects_pred")
+    pred_raw_path = os.path.join(model_path, name, "ours_{}".format(iteration), "objects_pred_raw")
     makedirs(render_path, exist_ok=True)
     makedirs(gts_path, exist_ok=True)
     makedirs(colormask_path, exist_ok=True)
     makedirs(gt_colormask_path, exist_ok=True)
     makedirs(pred_obj_path, exist_ok=True)
+    makedirs(pred_raw_path, exist_ok=True)
 
     for idx, view in enumerate(tqdm(views, desc="Rendering progress")):
         results = render(view, gaussians, pipeline, background)
@@ -91,39 +81,50 @@ def render_set(model_path, name, iteration, views, gaussians, pipeline, backgrou
         rendering_obj = results["render_object"]
         
         logits = classifier(rendering_obj)
-        pred_obj = torch.argmax(logits,dim=0)
+        pred_obj = torch.argmax(logits, dim=0)
         pred_obj_mask = visualize_obj(pred_obj.cpu().numpy().astype(np.uint8))
         
+        match = re.search(r'(\d+)', view.image_name)
+        if match:
+            img_idx = int(match.group(1))
+        else:
+            img_idx = idx
+        raw_name = f"{img_idx:05d}" 
+        
+        enum_name = f"{idx:05d}"
+        Image.fromarray(pred_obj_mask).save(os.path.join(pred_obj_path, enum_name + ".png"))
 
+        pred_obj_raw = pred_obj.cpu().numpy().astype(np.uint8)
+        Image.fromarray(pred_obj_raw).save(os.path.join(pred_raw_path, raw_name + "_raw.png"))
+        
         gt_objects = view.objects
         gt_rgb_mask = visualize_obj(gt_objects.cpu().numpy().astype(np.uint8))
 
         rgb_mask = feature_to_rgb(rendering_obj)
-        Image.fromarray(rgb_mask).save(os.path.join(colormask_path, '{0:05d}'.format(idx) + ".png"))
-        Image.fromarray(gt_rgb_mask).save(os.path.join(gt_colormask_path, '{0:05d}'.format(idx) + ".png"))
-        Image.fromarray(pred_obj_mask).save(os.path.join(pred_obj_path, '{0:05d}'.format(idx) + ".png"))
+        Image.fromarray(rgb_mask).save(os.path.join(colormask_path, enum_name + ".png"))
+        Image.fromarray(gt_rgb_mask).save(os.path.join(gt_colormask_path, enum_name + ".png"))
         gt = view.original_image[0:3, :, :]
-        torchvision.utils.save_image(rendering, os.path.join(render_path, '{0:05d}'.format(idx) + ".png"))
-        torchvision.utils.save_image(gt, os.path.join(gts_path, '{0:05d}'.format(idx) + ".png"))
+        torchvision.utils.save_image(rendering, os.path.join(render_path, enum_name + ".png"))
+        torchvision.utils.save_image(gt, os.path.join(gts_path, enum_name + ".png"))
 
-    out_path = os.path.join(render_path[:-8],'concat')
-    makedirs(out_path,exist_ok=True)
+    out_path = os.path.join(render_path[:-8], 'concat')
+    makedirs(out_path, exist_ok=True)
     fourcc = cv2.VideoWriter.fourcc(*'DIVX') 
-    size = (gt.shape[-1]*5,gt.shape[-2])
+    size = (gt.shape[-1]*5, gt.shape[-2])
     fps = float(5) if 'train' in out_path else float(1)
-    writer = cv2.VideoWriter(os.path.join(out_path,'result.mp4'), fourcc, fps, size)
+    writer = cv2.VideoWriter(os.path.join(out_path, 'result.mp4'), fourcc, fps, size)
 
     for file_name in sorted(os.listdir(gts_path)):
-        gt = np.array(Image.open(os.path.join(gts_path,file_name)))
-        rgb = np.array(Image.open(os.path.join(render_path,file_name)))
-        gt_obj = np.array(Image.open(os.path.join(gt_colormask_path,file_name)))
-        render_obj = np.array(Image.open(os.path.join(colormask_path,file_name)))
-        pred_obj = np.array(Image.open(os.path.join(pred_obj_path,file_name)))
+        gt = np.array(Image.open(os.path.join(gts_path, file_name)))
+        rgb = np.array(Image.open(os.path.join(render_path, file_name)))
+        gt_obj = np.array(Image.open(os.path.join(gt_colormask_path, file_name)))
+        render_obj = np.array(Image.open(os.path.join(colormask_path, file_name)))
+        pred_obj = np.array(Image.open(os.path.join(pred_obj_path, file_name)))
 
-        result = np.hstack([gt,rgb,gt_obj,pred_obj,render_obj])
+        result = np.hstack([gt, rgb, gt_obj, pred_obj, render_obj])
         result = result.astype('uint8')
 
-        Image.fromarray(result).save(os.path.join(out_path,file_name))
+        Image.fromarray(result).save(os.path.join(out_path, file_name))
         writer.write(result[:,:,::-1])
 
     writer.release()
@@ -135,11 +136,11 @@ def render_sets(dataset : ModelParams, iteration : int, pipeline : PipelineParam
         scene = Scene(dataset, gaussians, load_iteration=iteration, shuffle=False)
         
         num_classes = dataset.num_classes
-        print("Num classes: ",num_classes)
+        print("Num classes: ", num_classes)
 
         classifier = torch.nn.Conv2d(gaussians.num_objects, num_classes, kernel_size=1)
         classifier.cuda()
-        classifier.load_state_dict(torch.load(os.path.join(dataset.model_path,"point_cloud","iteration_"+str(scene.loaded_iter),"classifier.pth")))
+        classifier.load_state_dict(torch.load(os.path.join(dataset.model_path, "point_cloud", "iteration_"+str(scene.loaded_iter), "classifier.pth")))
 
         bg_color = [1,1,1] if dataset.white_background else [0, 0, 0]
         background = torch.tensor(bg_color, dtype=torch.float32, device="cuda")
@@ -151,7 +152,6 @@ def render_sets(dataset : ModelParams, iteration : int, pipeline : PipelineParam
              render_set(dataset.model_path, "test", scene.loaded_iter, scene.getTestCameras(), gaussians, pipeline, background, classifier)
 
 if __name__ == "__main__":
-    # Set up command line argument parser
     parser = ArgumentParser(description="Testing script parameters")
     model = ModelParams(parser, sentinel=True)
     pipeline = PipelineParams(parser)
@@ -162,7 +162,5 @@ if __name__ == "__main__":
     args = get_combined_args(parser)
     print("Rendering " + args.model_path)
 
-    # Initialize system state (RNG)
     safe_state(args.quiet)
-
     render_sets(model.extract(args), args.iteration, pipeline.extract(args), args.skip_train, args.skip_test)
