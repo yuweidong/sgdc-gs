@@ -56,4 +56,4 @@ python metrics.py -m output/lerf/counter
 ``` 
 
 ## Acknowledgements
-This project is built upon [3D Gaussian Grouping](https://github.com/graphdeco-inria/gaussian-splatting) and [Gaussian Grouping](https://github.com/lkeab/gaussian-grouping/) .
+This project is built upon [3D Gaussian Splatting](https://github.com/graphdeco-inria/gaussian-splatting) and [Gaussian Grouping](https://github.com/lkeab/gaussian-grouping/) .
