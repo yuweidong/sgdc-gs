@@ -1,4 +1,4 @@
-# Semantic-Guided Density Control for Compact and Efficient 3D Gaussian Scene Representation
+# Semantic-Guided Density Control for Compact Semantic 3D Gaussian Splatting
 
 ---
 
