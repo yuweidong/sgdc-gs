@@ -1,4 +1,4 @@
-# SGDC: Semantic-Guided Density Control for Compact Semantic 3D Gaussian Splatting
+# Semantic-Guided Density Control for Compact Semantic 3D Gaussian Splatting
 
 ---
 
