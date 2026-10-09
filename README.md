@@ -51,7 +51,7 @@ python script/eval_lerf_mask.py teatime
 
 ### Mip-NeRF 360
 ```bash
-bash script/train.sh mipnerf360/counter 2
+bash script/train.sh mipnerf360/counter 4
 python metrics.py -m output/lerf/counter
 ``` 
 
