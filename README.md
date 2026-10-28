@@ -1,6 +1,6 @@
 # Semantic-Guided Density Control for Compact Semantic 3D Gaussian Splatting
 
-Primitive-based instantiation of SGDC, built on top of [Gaussian Grouping](https://github.com/lkeab/gaussian-grouping/). The anchor-based instantiation on ObjectGS is available at [sgdc-objectgs](https://github.com/ZehuiWU2009/sgdc-objectgs/).
+Primitive-based instantiation of SGDC, built on top of [gaussian grouping](https://github.com/lkeab/gaussian-grouping/). The anchor-based instantiation on ObjectGS is available at [sgdc-objectgs](https://github.com/ZehuiWU2009/sgdc-objectgs/).
 
 ---
 
