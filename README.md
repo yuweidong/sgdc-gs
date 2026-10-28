@@ -24,7 +24,7 @@ pip install submodules/simple-knn
 
 ## Preparing the data
 
-You can download the LERF-Masked dataset from this [link](https://huggingface.co/mqye/Gaussian-Grouping/tree/main/data/lerf_mask).
+You can download the LERF-Mask dataset from this [link](https://huggingface.co/mqye/Gaussian-Grouping/tree/main/data/lerf_mask).
 
 ## Training and Evaluate
 ### LERF-Mask
