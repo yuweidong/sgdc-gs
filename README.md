@@ -1,10 +1,10 @@
-# Semantic-Guided Density Control for Compact Semantic 3D Gaussian Splatting
+## Semantic-Guided Density Control for Compact Semantic 3D Gaussian Splatting
 
 Primitive-based instantiation of SGDC, built on top of [gaussian grouping](https://github.com/lkeab/gaussian-grouping/). The anchor-based instantiation on ObjectGS is available at [sgdc-objectgs](https://github.com/ZehuiWU2009/sgdc-objectgs/).
 
 ---
 
-## Installation
+### Installation
 
 Clone the repository locally and install dependencies:
 
@@ -22,13 +22,13 @@ pip install submodules/diff-gaussian-rasterization
 pip install submodules/simple-knn
 ``` 
 
-## Preparing the data
+### Preparing the data
 
 You can download the LERF-Mask dataset from this [link](https://huggingface.co/mqye/Gaussian-Grouping/tree/main/data/lerf_mask).
 
-## Training and Evaluation
-### LERF-Mask
-#### Ramen scene
+### Training and Evaluation
+#### LERF-Mask
+##### Ramen scene
 
 ```bash
 bash script/train_lerf.sh lerf/ramen 1
@@ -36,14 +36,14 @@ python metrics.py -m output/lerf/ramen
 python render_lerf_mask.py -m output/lerf/ramen --skip_train
 python script/eval_lerf_mask.py ramen
 ``` 
-#### Figurines scene
+##### Figurines scene
 ```bash
 bash script/train_lerf.sh lerf/figurines 1
 python metrics.py -m output/lerf/figurines
 python render_lerf_mask.py -m output/lerf/figurines --skip_train
 python script/eval_lerf_mask.py figurines
 ``` 
-#### Teatime scene
+##### Teatime scene
 ```bash
 bash script/train_lerf.sh lerf/teatime 1
 python metrics.py -m output/lerf/teatime
@@ -51,11 +51,11 @@ python render_lerf_mask.py -m output/lerf/teatime --skip_train
 python script/eval_lerf_mask.py teatime
 ``` 
 
-### Mip-NeRF 360
+#### Mip-NeRF 360
 ```bash
 bash script/train.sh mipnerf360/counter 4
 python metrics.py -m output/lerf/counter
 ``` 
 
-## Acknowledgements
+### Acknowledgements
 This project is built upon [3D Gaussian Splatting](https://github.com/graphdeco-inria/gaussian-splatting) and [Gaussian Grouping](https://github.com/lkeab/gaussian-grouping/) . We gratefully acknowledge the authors for open-sourcing their code and making this research possible.
