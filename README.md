@@ -3,7 +3,7 @@
 # 🧊 Semantic-Guided Density Control for Compact Semantic 3D Gaussian Splatting
 
 <p>
-  <img alt="license" src="https://img.shields.io/badge/license-MIT-green.svg">
+  <img alt="license" src="https://img.shields.io/badge/license-Apache--2.0-green.svg">
   <img alt="python" src="https://img.shields.io/badge/Python-3.8-blue.svg">
   <img alt="pytorch" src="https://img.shields.io/badge/PyTorch-1.12.1-ee4c2c.svg">
   <img alt="CUDA" src="https://img.shields.io/badge/CUDA-11.3-76B900.svg">
