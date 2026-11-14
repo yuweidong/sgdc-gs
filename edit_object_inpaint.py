@@ -3,8 +3,10 @@
 # All rights reserved.
 #
 # ------------------------------------------------------------------------
-# Modified from codes in Gaussian-Splatting 
-# GRAPHDECO research group, https://team.inria.fr/graphdeco
+# Modified from codes in Gaussian-Grouping 
+# Weidong Yu
+
+
 
 import torch
 from scene import Scene
