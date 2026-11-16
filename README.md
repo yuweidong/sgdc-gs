@@ -6,8 +6,7 @@
   <img alt="license" src="https://img.shields.io/badge/license-Apache--2.0-green.svg">
   <img alt="python" src="https://img.shields.io/badge/Python-3.8-blue.svg">
   <img alt="pytorch" src="https://img.shields.io/badge/PyTorch-1.12.1-ee4c2c.svg">
-  <img alt="CUDA" src="https://img.shields.io/badge/CUDA-11.3-76B900.svg">
-  <img alt="3DGS" src="https://img.shields.io/badge/3D%20Gaussian%20Splatting-orange.svg">
+  <img alt="visitors" src="https://komarev.com/ghpvc/?username=yuweidong&repo=sgdc-gs&label=Visitors&color=blue">
 </p>
 
 <p align="center">
