@@ -4,7 +4,7 @@
 
 <p>
   <img alt="license" src="https://img.shields.io/badge/license-Apache--2.0-green.svg">
-  <img alt="Computers & Graphics 2026" src="https://img.shields.io/badge/Computers_%26_Graphics-2026-blue.svg">
+  <img alt="Computers & Graphics 2026" src="https://img.shields.io/badge/Computers_%26_Graphics-2026-red.svg">
   <img alt="visitors" src="https://komarev.com/ghpvc/?username=yuweidong&repo=sgdc-gs&label=Visitors&color=blue">
 </p>
 
