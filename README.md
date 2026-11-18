@@ -11,21 +11,15 @@
 > SGDC has two instantiations: <b>SGDC + Gaussian Grouping</b> and <b>SGDC + ObjectGS</b>. This repo is the **primitive-based** instantiation of SGDC, built on top of [Gaussian Grouping](https://github.com/lkeab/gaussian-grouping/). An **anchor-based** instantiation of SGDC on [ObjectGS](https://github.com/RuijieZhu94/ObjectGS/) lives at [sgdc-objectgs](https://github.com/ZehuiWU2009/sgdc-objectgs/).
 
 </div>
+<p align="center">
+  <img src="assets/pipline.jpg" alt="SGDC Pipeline" width="80%">
+</p>
+
+> The framework is illustrated with Gaussian Grouping as a representative primitive-based backbone. It first performs confidence-guided semantic labelling, which partitions representation units into reliable and uncertain groups. It then applies asymmetric per-instance quantile splitting with annealing, using a low threshold for reliable units to encourage detail densification and a high threshold for uncertain units to suppress redundant growth. Finally, gradient-aware pruning removes low-contribution units.
 
 ---
 
-## 📑 Table of Contents
 
-- [✨ Highlights](#-highlights)
-- [📦 Installation](#-installation)
-- [🗂️ Preparing the Data](#️-preparing-the-data)
-- [🏋️ Training & Evaluation](#️-training--evaluation)
-  - [🍜 LERF-Mask](#-lerf-mask)
-  - [📷 Mip-NeRF 360](#-mip-nerf-360)
-- [🙏 Acknowledgements](#-acknowledgements)
-- [📜 Citation](#-citation)
-
----
 
 ## ✨ Highlights
 
