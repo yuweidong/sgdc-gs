@@ -15,7 +15,7 @@
   <img src="assets/pipline.jpg" alt="SGDC Pipeline" width="80%">
 </p>
 
-> The framework is illustrated with Gaussian Grouping as a representative primitive-based backbone. It first performs confidence-guided semantic labelling, which partitions representation units into reliable and uncertain groups. It then applies asymmetric per-instance quantile splitting with annealing, using a low threshold for reliable units to encourage detail densification and a high threshold for uncertain units to suppress redundant growth. Finally, gradient-aware pruning removes low-contribution units.
+> **Framework overview:** The framework is illustrated with Gaussian Grouping as a representative primitive-based backbone. It first performs confidence-guided semantic labelling, which partitions representation units into reliable and uncertain groups. It then applies asymmetric per-instance quantile splitting with annealing, using a low threshold for reliable units to encourage detail densification and a high threshold for uncertain units to suppress redundant growth. Finally, gradient-aware pruning removes low-contribution units.
 
 ---
 
