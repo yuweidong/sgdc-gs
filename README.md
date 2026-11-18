@@ -8,15 +8,7 @@
   <img alt="visitors" src="https://komarev.com/ghpvc/?username=yuweidong&repo=sgdc-gs&label=Visitors&color=blue">
 </p>
 
-<p align="center">
-  🚀 Primitive-based instantiation of SGDC, built on top of
-  <a href="https://github.com/lkeab/gaussian-grouping/">Gaussian Grouping</a>.
-</p>
-
-<p align="center">
-  🎯 The anchor-based instantiation on <b>ObjectGS</b> is available at
-  <a href="https://github.com/ZehuiWU2009/sgdc-objectgs/">sgdc-objectgs</a>.
-</p>
+> SGDC has two instantiations: <b>SGDC + Gaussian Grouping</b> and <b>SGDC + ObjectGS</b>. This repo is the **primitive-based** instantiation of SGDC, built on top of [Gaussian Grouping](https://github.com/lkeab/gaussian-grouping/). An **anchor-based** instantiation of SGDC on [ObjectGS](https://github.com/RuijieZhu94/ObjectGS/) lives at [sgdc-objectgs](https://github.com/ZehuiWU2009/sgdc-objectgs/).
 
 </div>
 
