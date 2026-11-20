@@ -25,10 +25,10 @@
 
 | | |
 |:---|:---|
-| 🧠 **Semantic-Guided** | Density control driven by scene semantics |
-| 🧊 **Compact Representation** | Fewer, better-placed Gaussians for smaller models |
-| 🔧 **Drop-in Pipeline** | Built on Gaussian Grouping & 3DGS toolchains |
-| 📊 **Benchmarked** | Reproducible results on LERF-Mask & Mip-NeRF 360 |
+| 🧠 **Semantic-Guided** | Semantic confidence guides unit densification and pruning |
+| 🧊 **Compact Representation** | 33.5-61.0% fewer units with comparable rendering quality |
+| 🔧 **Backbone-Agnostic** | One formulation for Gaussian Grouping and ObjectGS |
+| 📊 **Comprehensive Evaluation** | Validated on LERF-Mask, Replica, and Mip-NeRF 360 |
 
 ---
 
