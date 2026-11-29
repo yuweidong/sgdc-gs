@@ -8,6 +8,12 @@
   <img alt="visitors" src="https://komarev.com/ghpvc/?username=yuweidong&repo=sgdc-gs&label=Visitors&color=blue">
 </p>
 
+<div align="center">
+
+**⭐ Star this repo if it helps your research! ⭐**
+
+</div>
+
 > **Note on implementations:** This repo is the **primitive-based** instantiation of SGDC, built on top of [Gaussian Grouping](https://github.com/lkeab/gaussian-grouping/). An **anchor-based** instantiation of SGDC on [ObjectGS](https://github.com/RuijieZhu94/ObjectGS/) lives at [sgdc-objectgs](https://github.com/ZehuiWU2009/sgdc-objectgs/).
 
 </div>
@@ -72,36 +78,56 @@ and place it under the expected data directory before training.
 
 ### 🍜 LERF-Mask
 
-Each scene follows the same four-step flow: **train → metrics → render → evaluate**.
+Each scene follows the same four-step flow: **train → render → evaluate → metrics**.
 
 #### Ramen scene
 ```bash
 bash script/train_lerf.sh lerf/ramen 1
-python metrics.py -m output/lerf/ramen
+```
+```bash
 python render_lerf_mask.py -m output/lerf/ramen --skip_train
+```
+```bash
 python script/eval_lerf_mask.py ramen
+```
+```bash
+python metrics.py -m output/lerf/ramen
 ```
 
 #### Figurines scene
 ```bash
 bash script/train_lerf.sh lerf/figurines 1
-python metrics.py -m output/lerf/figurines
+```
+```bash
 python render_lerf_mask.py -m output/lerf/figurines --skip_train
+```
+```bash
 python script/eval_lerf_mask.py figurines
+```
+```bash
+python metrics.py -m output/lerf/figurines
 ```
 
 #### Teatime scene
 ```bash
 bash script/train_lerf.sh lerf/teatime 1
-python metrics.py -m output/lerf/teatime
+```
+```bash
 python render_lerf_mask.py -m output/lerf/teatime --skip_train
+```
+```bash
 python script/eval_lerf_mask.py teatime
+```
+```bash
+python metrics.py -m output/lerf/teatime
 ```
 
 ### 📷 Mip-NeRF 360
 
 ```bash
 bash script/train.sh mipnerf360/counter 4
+```
+```bash
 python metrics.py -m output/lerf/counter
 ```
 
@@ -126,9 +152,3 @@ If you find this work useful, please consider citing:
 ```
 
 ---
-
-<div align="center">
-
-**⭐ Star this repo if it helps your research! ⭐**
-
-</div>
