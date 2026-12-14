@@ -144,10 +144,13 @@ This project is built upon[**3D Gaussian Splatting**](https://github.com/graphde
 If you find this work useful, please consider citing:
 
 ```bibtex
-@article{sgdc2026,
-  title  = {Semantic-Guided Density Control for Compact Semantic 3D Gaussian Splatting},
-  author = {Yu, Weidong and others},
-  year   = {2026}
+@article{yu2026semantic,
+  title     = {Semantic-guided density control for compact semantic {3D} {G}aussian splatting},
+  author    = {Yu, Weidong and Wu, Zehui and Lu, Jing},
+  journal   = {Computers \& Graphics},
+  year      = {2026},
+  doi       = {10.1016/j.cag.2026.104860},
+  publisher = {Elsevier}
 }
 ```
 
