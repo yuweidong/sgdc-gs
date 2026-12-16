@@ -145,12 +145,12 @@ If you find this work useful, please consider citing:
 
 ```bibtex
 @article{yu2026semantic,
-  title     = {Semantic-guided density control for compact semantic {3D} {G}aussian splatting},
-  author    = {Yu, Weidong and Wu, Zehui and Lu, Jing},
-  journal   = {Computers \& Graphics},
-  year      = {2026},
-  doi       = {10.1016/j.cag.2026.104860},
-  publisher = {Elsevier}
+  title={Semantic-guided density control for compact semantic 3D Gaussian splatting},
+  author={Yu, Weidong and Lu, Jing and Wu, Zehui},
+  journal={Computers \& Graphics},
+  pages={104860},
+  year={2026},
+  publisher={Elsevier}
 }
 ```
 
